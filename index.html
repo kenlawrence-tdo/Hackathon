@@ -7,12 +7,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="stars"></canvas>
+  <canvas id="confetti"></canvas>
+
   <main>
-    <h1>Hello, world!</h1>
-    <p id="greeting">Welcome to my first project.</p>
-    <input id="name" type="text" placeholder="Type your name">
-    <button id="say-hello">Say hello</button>
+    <h1 id="title" aria-label="Hello, World!"></h1>
+    <p class="subtitle"><span id="hello-word">Hello</span><span class="cursor">|</span></p>
+    <p id="language" class="language">English</p>
+
+    <form id="name-form">
+      <input id="name" type="text" placeholder="What's your name?" autocomplete="off">
+      <button type="submit">Say hello ✨</button>
+    </form>
+    <p id="greeting" class="greeting"></p>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
