@@ -10,18 +10,101 @@
   <canvas id="stars"></canvas>
   <canvas id="confetti"></canvas>
 
-  <main>
-    <h1 id="title" aria-label="Hello, World!"></h1>
-    <p class="subtitle"><span id="hello-word">Hello</span><span class="cursor">|</span></p>
-    <p id="language" class="language">English</p>
+  <div class="stage">
+    <main>
+      <h1 id="title" aria-label="Hello, World!"></h1>
+      <p class="subtitle"><span id="hello-word">Hello</span><span class="cursor">|</span></p>
+      <p id="language" class="language">English</p>
 
-    <form id="name-form">
-      <input id="name" type="text" placeholder="What's your name?" autocomplete="off">
-      <button type="submit">Say hello ✨</button>
-    </form>
-    <p id="greeting" class="greeting"></p>
-  </main>
+      <form id="name-form">
+        <input id="name" type="text" placeholder="What's your name?" autocomplete="off">
+        <button type="submit">Say hello ✨</button>
+      </form>
+      <p id="greeting" class="greeting"></p>
+    </main>
+
+    <section class="weather" aria-label="Today's weather">
+      <svg id="weather-girl" class="weather-girl" viewBox="0 -20 200 320" role="img" aria-label="Skye, the cartoon weather girl">
+        <!-- Umbrella (behind her) -->
+        <g id="umbrella" class="accessory">
+          <path d="M2 40 Q62 -15 122 40 Q107 32 92 40 Q77 32 62 40 Q47 32 32 40 Q17 32 2 40 Z" fill="#3b82f6"/>
+          <path d="M62 -2 L62 40" stroke="#1e3a8a" stroke-width="2"/>
+          <path d="M62 40 L62 215 Q62 228 52 226" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- Hair (back) -->
+        <path d="M48 90 Q45 165 72 168 L128 168 Q155 165 152 90 Q150 40 100 40 Q50 40 48 90 Z" fill="#5b3a29"/>
+        <!-- Neck -->
+        <rect x="92" y="125" width="16" height="20" fill="#f2c9a5"/>
+        <!-- Legs and shoes -->
+        <rect x="82" y="238" width="12" height="42" rx="5" fill="#f2c9a5"/>
+        <rect x="106" y="238" width="12" height="42" rx="5" fill="#f2c9a5"/>
+        <ellipse cx="86" cy="283" rx="12" ry="6" fill="#1f2937"/>
+        <ellipse cx="114" cy="283" rx="12" ry="6" fill="#1f2937"/>
+        <!-- Dress -->
+        <path d="M70 140 Q100 132 130 140 L150 242 Q100 254 50 242 Z" fill="#8b5cf6"/>
+        <path d="M90 138 L100 156 L110 138 Z" fill="#ffffff"/>
+        <circle cx="100" cy="180" r="3" fill="#fbbf24"/>
+        <circle cx="100" cy="200" r="3" fill="#fbbf24"/>
+        <!-- Arm holding umbrella / resting -->
+        <path d="M74 150 Q58 185 64 214" stroke="#f2c9a5" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="64" cy="216" r="7" fill="#f2c9a5"/>
+        <!-- Pointing arm with pointer stick -->
+        <g id="pointer-arm">
+          <path d="M126 150 Q150 138 164 114" stroke="#f2c9a5" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <line x1="164" y1="114" x2="192" y2="66" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="192" cy="66" r="4" fill="#ef4444"/>
+          <circle cx="164" cy="114" r="7" fill="#f2c9a5"/>
+        </g>
+
+        <!-- Face -->
+        <ellipse cx="100" cy="90" rx="40" ry="44" fill="#f2c9a5"/>
+        <path d="M60 82 Q68 40 100 42 Q134 40 142 82 Q122 62 100 66 Q78 60 60 82 Z" fill="#5b3a29"/>
+        <g id="eyes">
+          <ellipse cx="85" cy="95" rx="4.5" ry="6" fill="#2b2b3a"/>
+          <ellipse cx="115" cy="95" rx="4.5" ry="6" fill="#2b2b3a"/>
+          <circle cx="86.5" cy="93" r="1.5" fill="#ffffff"/>
+          <circle cx="116.5" cy="93" r="1.5" fill="#ffffff"/>
+        </g>
+        <circle cx="75" cy="108" r="6" fill="#f9a8b8" opacity="0.6"/>
+        <circle cx="125" cy="108" r="6" fill="#f9a8b8" opacity="0.6"/>
+        <ellipse id="mouth" cx="100" cy="115" rx="8" ry="3.5" fill="#b9475a"/>
+
+        <!-- Sunglasses -->
+        <g id="sunglasses" class="accessory">
+          <rect x="71" y="86" width="25" height="16" rx="6" fill="#111827"/>
+          <rect x="104" y="86" width="25" height="16" rx="6" fill="#111827"/>
+          <line x1="96" y1="92" x2="104" y2="92" stroke="#111827" stroke-width="3"/>
+          <line x1="76" y1="90" x2="82" y2="90" stroke="#ffffff" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+          <line x1="109" y1="90" x2="115" y2="90" stroke="#ffffff" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+        </g>
+        <!-- Winter hat and scarf -->
+        <g id="winter" class="accessory">
+          <path d="M58 72 Q100 18 142 72 Z" fill="#ef4444"/>
+          <rect x="55" y="64" width="90" height="13" rx="6" fill="#fca5a5"/>
+          <circle cx="100" cy="30" r="9" fill="#ffffff"/>
+          <rect x="78" y="128" width="44" height="13" rx="6" fill="#ef4444"/>
+          <rect x="108" y="134" width="11" height="32" rx="4" fill="#dc2626"/>
+        </g>
+      </svg>
+
+      <div class="bubble">
+        <p id="weather-text" class="weather-text" aria-live="polite">Hi, I'm Skye, your weather girl! Want to know today's weather where you are?</p>
+        <div id="weather-stats" class="stats" hidden>
+          <div class="big"><span id="w-icon"></span><span id="w-temp"></span></div>
+          <div class="details">
+            <span>⬆️ High <b id="w-high"></b></span>
+            <span>⬇️ Low <b id="w-low"></b></span>
+            <span>💧 Rain <b id="w-rain"></b></span>
+            <span>💨 Wind <b id="w-wind"></b></span>
+          </div>
+        </div>
+        <button id="weather-btn" type="button">Get my weather 🌤️</button>
+      </div>
+    </section>
+  </div>
 
   <script src="script.js"></script>
+  <script src="weather.js"></script>
 </body>
 </html>
